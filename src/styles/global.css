@@ -134,6 +134,17 @@ main.page-content { padding-block: var(--space-10) calc(5rem + env(safe-area-ins
   transform: translateY(-200%);
 }
 .skip-link:focus { transform: none; }
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
 
 /* Inset navigation panel. Its slots stay fixed as the active page changes. */
 .site-header {
@@ -247,11 +258,6 @@ button.theme-toggle-btn .moon-icon { display: inline-block; }
 .drawer-about-card:active, .drawer-grid-item:active { transform: scale(0.985); }
 
 /* Chronological writing: titles lead, metadata recedes. */
-.feed-header { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-8); }
-.feed-header h1 { display: flex; align-items: center; gap: var(--space-3); font-size: 1.75rem; margin: 0; }
-.feed-header h1::before { content: ""; width: 5px; height: 20px; border-radius: var(--radius-pill); background: var(--compass-accent); }
-.feed-header p { color: var(--text-muted); font-size: 0.75rem; margin: 0; }
-.feed-header p span { margin-inline: var(--space-1); }
 .year-section { margin-bottom: var(--space-10); }
 .year-marker { display: flex; align-items: center; gap: var(--space-3); margin-block: 0 var(--space-3); }
 .year-pill { display: inline-flex; align-items: center; margin: 0; padding: 4px 12px; border-radius: var(--radius-pill); background: var(--surface-subtle); color: var(--text-color); font: 500 0.8125rem/1.5 var(--font-mono); letter-spacing: -0.025em; }
@@ -428,9 +434,6 @@ tr:last-child td { border-bottom: 0; }
   .nav-desktop-only { display: inline-flex !important; }
   .site-nav .menu-toggle-btn { display: none !important; }
   .mobile-drawer { display: none !important; }
-  .feed-header { margin-bottom: var(--space-10); }
-  .feed-header h1 { font-size: 2rem; }
-  .feed-header p { font-size: 0.8125rem; }
   .post-row { flex-wrap: nowrap; align-items: flex-start; gap: var(--space-6); padding: var(--space-6) var(--space-5); }
   .post-row + .post-row::before { left: var(--space-5); right: var(--space-5); }
   .post-row-date { flex: 0 0 100px; padding-top: 3px; margin-bottom: 0; }

@@ -22,10 +22,7 @@ const years = Object.keys(postsByYear)
 
 <BaseLayout>
   <div class="post-feed">
-    <header class="feed-header">
-      <h1>Posts</h1>
-      <p>{posts.length} posts <span aria-hidden="true">·</span> Newest first</p>
-    </header>
+    <h1 class="visually-hidden">Posts</h1>
     {years.map((year) => (
       <section class="year-section" aria-labelledby={`year-${year}`}>
         <div class="year-marker">
