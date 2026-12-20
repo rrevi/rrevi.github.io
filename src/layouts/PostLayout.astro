@@ -6,6 +6,7 @@ import ArrowLeftIcon from '../assets/icons/arrow-left.svg';
 import ArrowRightIcon from '../assets/icons/arrow-right.svg';
 import ArrowUpIcon from '../assets/icons/arrow-up.svg';
 import UserIcon from '../assets/icons/user.svg';
+import { SITE_NAME, SITE_ROLE } from '../lib/site';
 import { formatDate } from '../utils/posts';
 import type { FormattedPost } from '../utils/posts';
 
@@ -47,7 +48,7 @@ const baseDepth = tocHeadings.length > 0 ? Math.min(...tocHeadings.map((h) => h.
     <!-- Waypoint Back Bar -->
     <div class="post-back-bar">
       <a class="back-link" href="/" title="Back to All Posts" aria-label="Back to All Posts">
-        <ArrowLeftIcon class="svg-icon stroke-icon back-arrow" width={15} height={15} aria-hidden="true" />
+        <ArrowLeftIcon class="svg-icon stroke-icon back-arrow" aria-hidden="true" />
         <span>All Posts</span>
       </a>
     </div>
@@ -90,11 +91,11 @@ const baseDepth = tocHeadings.length > 0 ? Math.min(...tocHeadings.map((h) => h.
     <footer class="article-footer">
       <div class="article-author-card">
         <div class="author-avatar">
-          <UserIcon class="svg-icon stroke-icon" width={18} height={18} aria-hidden="true" />
+          <UserIcon class="svg-icon stroke-icon" aria-hidden="true" />
         </div>
         <div class="author-details">
-          <span class="author-name">Rafael Revi</span>
-          <span class="author-subtext">Principal Applications Engineer &amp; Platform Lead &bull; <a href="/about" class="author-link">View experience &rarr;</a></span>
+          <span class="author-name">{SITE_NAME}</span>
+          <span class="author-subtext">{SITE_ROLE} &bull; <a href="/about/" class="author-link">View experience &rarr;</a></span>
         </div>
       </div>
     </footer>
@@ -103,19 +104,19 @@ const baseDepth = tocHeadings.length > 0 ? Math.min(...tocHeadings.map((h) => h.
     {(prevPost || nextPost) && (
       <nav class="post-navigation" aria-label="Post Navigation">
         {prevPost && (
-          <a class="prev-post" href={`/${prevPost.slug}`} title={prevPost.title}>
+          <a class="prev-post" href={`/${prevPost.slug}/`} title={prevPost.title}>
             <span class="nav-label">
-              <ArrowLeftIcon class="svg-icon stroke-icon nav-arrow" width={14} height={14} aria-hidden="true" />
+              <ArrowLeftIcon class="svg-icon stroke-icon nav-arrow" aria-hidden="true" />
               <span>Previous post</span>
             </span>
             <span class="nav-title">{prevPost.title}</span>
           </a>
         )}
         {nextPost && (
-          <a class="next-post" href={`/${nextPost.slug}`} title={nextPost.title}>
+          <a class="next-post" href={`/${nextPost.slug}/`} title={nextPost.title}>
             <span class="nav-label">
               <span>Next post</span>
-              <ArrowRightIcon class="svg-icon stroke-icon nav-arrow" width={14} height={14} aria-hidden="true" />
+              <ArrowRightIcon class="svg-icon stroke-icon nav-arrow" aria-hidden="true" />
             </span>
             <span class="nav-title">{nextPost.title}</span>
           </a>
@@ -127,6 +128,20 @@ const baseDepth = tocHeadings.length > 0 ? Math.min(...tocHeadings.map((h) => h.
   <script>
     let scrollCleanup: (() => void) | null = null;
     const copyResetTimers = new WeakMap<HTMLElement, number>();
+
+    function updateScrollableIndicators() {
+      document.querySelectorAll<HTMLElement>('.code-block-wrapper, .table-wrapper').forEach((el) => {
+        const scroller = el.classList.contains('code-block-wrapper')
+          ? (el.querySelector<HTMLElement>('pre') ?? el)
+          : el;
+        const scrollable = scroller.scrollWidth > scroller.clientWidth + 1;
+        el.classList.toggle('is-scrollable', scrollable);
+        if (el.classList.contains('table-wrapper')) {
+          if (scrollable) el.setAttribute('tabindex', '0');
+          else el.removeAttribute('tabindex');
+        }
+      });
+    }
 
     function setupScrollControls() {
       if (scrollCleanup) {
@@ -168,11 +183,14 @@ const baseDepth = tocHeadings.length > 0 ? Math.min(...tocHeadings.map((h) => h.
 
       window.addEventListener('scroll', update, { passive: true });
       window.addEventListener('resize', update);
+      window.addEventListener('resize', updateScrollableIndicators);
       update();
+      updateScrollableIndicators();
 
       scrollCleanup = () => {
         window.removeEventListener('scroll', update);
         window.removeEventListener('resize', update);
+        window.removeEventListener('resize', updateScrollableIndicators);
       };
     }
 
@@ -201,6 +219,7 @@ const baseDepth = tocHeadings.length > 0 ? Math.min(...tocHeadings.map((h) => h.
         if (copyIcon) copyIcon.style.display = 'none';
         if (checkIcon) checkIcon.style.display = 'inline-block';
         if (copyText) copyText.innerText = 'Copied!';
+        if (copyStatus) copyStatus.textContent = '';
         if (copyStatus) copyStatus.textContent = 'Code copied to clipboard.';
 
         const existingTimer = copyResetTimers.get(copyBtn);
@@ -218,7 +237,11 @@ const baseDepth = tocHeadings.length > 0 ? Math.min(...tocHeadings.map((h) => h.
         copyResetTimers.set(copyBtn, timer);
       } catch (err) {
         console.error('Failed to copy code: ', err);
-        if (copyStatus) copyStatus.textContent = 'Copy failed. Select the code manually and copy it.';
+        const failureMessage = 'Copy failed. Select the code manually and copy it.';
+        if (copyStatus) copyStatus.textContent = failureMessage;
+        window.setTimeout(() => {
+          if (copyStatus && copyStatus.textContent === failureMessage) copyStatus.textContent = '';
+        }, 4000);
       }
     }
 

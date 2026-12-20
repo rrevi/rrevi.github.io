@@ -41,7 +41,7 @@ export function accessibleCodeColor(hex: string, theme: 'light' | 'dark'): strin
 }
 
 export function accessibleCodeStyle(style: string): string {
-  return style.replace(/(^|;)(color|--shiki-dark):\s*(#[\da-f]{6})(?=;|$)/gi,
+  return style.replace(/(^|;)\s*(color|--shiki-dark):\s*(#[\da-f]{6})(?=;|$)/gi,
     (_, separator: string, property: string, color: string) =>
       `${separator}${property}:${accessibleCodeColor(color, property === 'color' ? 'light' : 'dark')}`
   );

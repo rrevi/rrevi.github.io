@@ -14,7 +14,7 @@ export async function GET(context: APIContext) {
       title: post.title,
       pubDate: post.date,
       description: post.intro || post.title,
-      link: `/${post.slug}`,
+      link: `/${post.slug}/`,
     })),
     customData: `<language>en</language>`,
   });

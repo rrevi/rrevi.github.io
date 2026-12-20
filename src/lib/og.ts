@@ -16,27 +16,44 @@ function escapeXml(value: string): string {
     .replaceAll("'", '&apos;');
 }
 
+function stripEmoji(text: string): string {
+  return text
+    .replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu, '')
+    .replace(/ {2,}/g, ' ')
+    .trim();
+}
+
 function wrapLines(text: string, maxChars: number, maxLines: number): string[] {
   const words = text.trim().split(/\s+/).filter(Boolean);
+  const tokens: string[] = [];
+  for (const word of words) {
+    if (word.length <= maxChars) {
+      tokens.push(word);
+    } else {
+      for (let i = 0; i < word.length; i += maxChars) {
+        tokens.push(word.slice(i, i + maxChars));
+      }
+    }
+  }
+
   const lines: string[] = [];
   let current = '';
-
-  for (const word of words) {
-    const candidate = current ? `${current} ${word}` : word;
+  for (const token of tokens) {
+    const candidate = current ? `${current} ${token}` : token;
     if (candidate.length <= maxChars) {
       current = candidate;
       continue;
     }
     if (current) lines.push(current);
-    current = word;
-    if (lines.length === maxLines - 1) break;
+    current = token;
   }
+  if (current) lines.push(current);
 
-  if (current && lines.length < maxLines) {
-    const usedWords = lines.join(' ').split(/\s+/).filter(Boolean).length;
-    const remaining = words.slice(usedWords).join(' ');
-    const finalLine = remaining.length > maxChars ? `${remaining.slice(0, maxChars - 1)}…` : remaining;
-    if (finalLine) lines.push(finalLine);
+  if (lines.length > maxLines) {
+    const truncated = lines.slice(0, maxLines);
+    const last = truncated[maxLines - 1];
+    truncated[maxLines - 1] = last.length >= maxChars ? `${last.slice(0, maxChars - 1)}…` : `${last}…`;
+    return truncated;
   }
 
   return lines.length > 0 ? lines : [text.slice(0, maxChars)];
@@ -44,8 +61,9 @@ function wrapLines(text: string, maxChars: number, maxLines: number): string[] {
 
 /** Renders a 1200x630 Rivian OS Open Graph PNG card via Sharp SVG rasterization. */
 export async function renderOgImage({ title, subtitle, eyebrow }: OgCardOptions): Promise<Uint8Array> {
-  const titleLines = wrapLines(title, 28, 3);
-  const subtitleLines = subtitle ? wrapLines(subtitle, 56, 2) : [];
+  const cleanTitle = stripEmoji(title);
+  const titleLines = wrapLines(cleanTitle, 28, 3);
+  const subtitleLines = subtitle ? wrapLines(stripEmoji(subtitle), 56, 2) : [];
   const titleLineHeight = 66;
   const subtitleLineHeight = 36;
   const dividerY = 506;
@@ -70,15 +88,15 @@ export async function renderOgImage({ title, subtitle, eyebrow }: OgCardOptions)
     .join('\n  ');
 
   const pillWidth = Math.min(1024, Math.max(280, Math.round(eyebrow.length * 12.5) + 74));
-  const byline = title === SITE_NAME ? '' :
+  const byline = cleanTitle === SITE_NAME ? '' :
     `<text x="88" y="548" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="22" font-weight="600" fill="#f4f4ec">${escapeXml(SITE_NAME)}</text>`;
 
   const svg = `<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
   <rect width="1200" height="630" fill="#11130f"/>
-  <rect x="44" y="44" width="1112" height="542" rx="40" fill="#1b1e18" stroke="#34382f" stroke-width="3"/>
-  <rect x="88" y="92" width="${pillWidth}" height="44" rx="22" fill="#262922" stroke="#34382f" stroke-width="2"/>
+  <rect x="44" y="44" width="1112" height="542" rx="40" fill="#1b1e18" stroke="#2a2e24" stroke-width="1.5"/>
+  <rect x="88" y="92" width="${pillWidth}" height="44" rx="22" fill="#262922" stroke="#34382f" stroke-width="1.5"/>
   <circle cx="116" cy="114" r="6" fill="#ffac00"/>
-  <text x="134" y="121" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="700" fill="#ffac00" letter-spacing="1.5">${escapeXml(eyebrow.toUpperCase())}</text>
+  <text x="134" y="121" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="700" fill="#b8c0af" letter-spacing="1.5">${escapeXml(eyebrow)}</text>
   ${titleSvg}
   ${subtitleSvg}
   <line x1="88" y1="${dividerY}" x2="1112" y2="${dividerY}" stroke="#34382f" stroke-width="2"/>

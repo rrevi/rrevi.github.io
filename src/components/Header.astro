@@ -21,20 +21,20 @@ const isAbout = path === '/about';
     </a>
     <nav class="site-nav" aria-label="Main Navigation">
       <!-- Desktop-Only Nav Pods (hidden on mobile) -->
-      <a class="nav-item icon-nav nav-desktop-only" href="/about" title="About" aria-label="About" aria-current={isAbout ? 'page' : undefined}>
-        <UserIcon class="svg-icon stroke-icon" width={17} height={17} aria-hidden="true" />
+      <a class="nav-item icon-nav nav-desktop-only" href="/about/" title="About" aria-label="About" aria-current={isAbout ? 'page' : undefined}>
+        <UserIcon class="svg-icon stroke-icon" aria-hidden="true" />
       </a>
       <a class="nav-item icon-nav nav-desktop-only" href="mailto:primers.flowing-0q@icloud.com" title="Email" aria-label="Email">
-        <MailIcon class="svg-icon stroke-icon" width={17} height={17} aria-hidden="true" />
+        <MailIcon class="svg-icon stroke-icon" aria-hidden="true" />
       </a>
       <a class="nav-item icon-nav nav-desktop-only" rel="me" href="https://github.com/rrevi" title="GitHub (rrevi)" aria-label="GitHub profile: rrevi">
-        <GithubIcon class="svg-icon" width={16} height={16} aria-hidden="true" />
+        <GithubIcon class="svg-icon" aria-hidden="true" />
       </a>
       <a class="nav-item icon-nav nav-desktop-only" rel="me" href="https://www.linkedin.com/in/rafaelrevi" title="LinkedIn (rafaelrevi)" aria-label="LinkedIn profile: rafaelrevi">
-        <LinkedinIcon class="svg-icon" width={16} height={16} aria-hidden="true" />
+        <LinkedinIcon class="svg-icon" aria-hidden="true" />
       </a>
       <a class="nav-item icon-nav nav-desktop-only" href="/rss.xml" title="Subscribe via RSS Feed" aria-label="Subscribe via RSS Feed">
-        <RssIcon class="svg-icon" width={16} height={16} aria-hidden="true" />
+        <RssIcon class="svg-icon" aria-hidden="true" />
       </a>
 
       <!-- Always visible Theme Toggle -->
@@ -49,7 +49,6 @@ const isAbout = path === '/about';
         aria-expanded="false"
         aria-controls="mobile-drawer"
         title="Toggle navigation menu"
-        hidden
       >
         <span class="menu-icon-bars" aria-hidden="true">
           <span class="bar bar-top"></span>
@@ -63,9 +62,9 @@ const isAbout = path === '/about';
   <div id="mobile-drawer" class="mobile-drawer">
     <div class="wrapper">
       <nav class="mobile-drawer-nav" aria-label="Mobile Navigation">
-        <a class="drawer-about-card" href="/about" aria-current={isAbout ? 'page' : undefined}>
+        <a class="drawer-about-card" href="/about/" aria-current={isAbout ? 'page' : undefined}>
           <div class="drawer-about-icon">
-            <UserIcon class="svg-icon stroke-icon" width={18} height={18} aria-hidden="true" />
+            <UserIcon class="svg-icon stroke-icon" aria-hidden="true" />
           </div>
           <span class="drawer-about-title">About</span>
           <ChevronRightIcon class="drawer-about-chevron" width={16} height={16} aria-hidden="true" />
@@ -73,22 +72,22 @@ const isAbout = path === '/about';
 
         <div class="drawer-grid">
           <a class="drawer-grid-item" href="mailto:primers.flowing-0q@icloud.com" title="Email">
-            <MailIcon class="svg-icon stroke-icon" width={16} height={16} aria-hidden="true" />
+            <MailIcon class="svg-icon stroke-icon" aria-hidden="true" />
             <span>Email</span>
           </a>
 
           <a class="drawer-grid-item" rel="me" href="https://github.com/rrevi" title="GitHub (rrevi)">
-            <GithubIcon class="svg-icon" width={15} height={15} aria-hidden="true" />
+            <GithubIcon class="svg-icon" aria-hidden="true" />
             <span>GitHub</span>
           </a>
 
           <a class="drawer-grid-item" rel="me" href="https://www.linkedin.com/in/rafaelrevi" title="LinkedIn (rafaelrevi)">
-            <LinkedinIcon class="svg-icon" width={15} height={15} aria-hidden="true" />
+            <LinkedinIcon class="svg-icon" aria-hidden="true" />
             <span>LinkedIn</span>
           </a>
 
           <a class="drawer-grid-item" href="/rss.xml" title="RSS Feed">
-            <RssIcon class="svg-icon" width={15} height={15} aria-hidden="true" />
+            <RssIcon class="svg-icon" aria-hidden="true" />
             <span>RSS Feed</span>
           </a>
         </div>

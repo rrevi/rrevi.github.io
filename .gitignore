@@ -21,5 +21,5 @@ _vale_styles/Readability
 ehthumbs.db
 Thumbs.db
 
-# astro build
+# Legacy Jekyll build directory
 _site

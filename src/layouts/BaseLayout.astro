@@ -11,6 +11,8 @@ interface Props {
   type?: 'website' | 'article';
   publishedTime?: Date;
   ogImage?: string;
+  ogImageAlt?: string;
+  noindex?: boolean;
 }
 
 const {
@@ -19,6 +21,8 @@ const {
   type = 'website',
   publishedTime,
   ogImage = '/og/default.png',
+  ogImageAlt,
+  noindex = false,
 } = Astro.props;
 
 const pageTitle = title === SITE_NAME ? SITE_NAME : `${title} | ${SITE_NAME}`;
@@ -32,9 +36,12 @@ const rssUrl = new URL('/rss.xml', baseUrl).href;
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f2f1e9" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#11130f" media="(prefers-color-scheme: dark)" />
   <title>{pageTitle}</title>
   <meta name="description" content={description} />
-  <link rel="canonical" href={Astro.url.href} />
+  {noindex && <meta name="robots" content="noindex" />}
+  {!noindex && <link rel="canonical" href={Astro.url.href} />}
   <link rel="alternate" type="application/rss+xml" title={SITE_NAME} href={rssUrl} />
 
   <!-- Open Graph & Social Discovery -->
@@ -44,6 +51,9 @@ const rssUrl = new URL('/rss.xml', baseUrl).href;
   <meta property="og:description" content={description} />
   <meta property="og:url" content={Astro.url.href} />
   <meta property="og:image" content={ogImageUrl} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={ogImageAlt ?? title} />
   {publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={title} />
@@ -59,6 +69,7 @@ const rssUrl = new URL('/rss.xml', baseUrl).href;
 
   <!-- Pre-render theme check to prevent FOUC across SPA transitions -->
   <script is:inline>
+    document.documentElement.classList.add('js');
     function applyTheme() {
       let savedTheme;
       try { savedTheme = localStorage.getItem('theme'); } catch {}
@@ -67,6 +78,11 @@ const rssUrl = new URL('/rss.xml', baseUrl).href;
       }
     }
     applyTheme();
+    document.addEventListener('astro:before-swap', (ev) => {
+      ev.newDocument.documentElement.classList.add('js');
+      const theme = document.documentElement.getAttribute('data-theme');
+      if (theme) ev.newDocument.documentElement.setAttribute('data-theme', theme);
+    });
     document.addEventListener('astro:after-swap', applyTheme);
   </script>
 </head>

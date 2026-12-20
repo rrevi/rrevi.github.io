@@ -31,7 +31,7 @@ const years = Object.keys(postsByYear)
         </div>
         <div class="post-stream">
           {postsByYear[year].map((post) => (
-            <a class="post-row" href={`/${post.slug}`}>
+            <a class="post-row" href={`/${post.slug}/`}>
               <div class="post-row-date">
                 <span class="post-date-text">{formatDate(post.date)}</span>
                 <span class="post-reading-time mobile-only">&bull; {post.readingTime}</span>

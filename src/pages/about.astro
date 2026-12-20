@@ -2,8 +2,8 @@
 // src/pages/about.astro
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE_NAME } from '../lib/site';
-import ArrowLeftIcon from '../assets/icons/arrow-left.svg';
+import { SITE_NAME, SITE_ROLE } from '../lib/site';
+import ChevronDownIcon from '../assets/icons/chevron-down.svg';
 
 const allEntries = await getCollection('experience');
 // Sort by year descending (newest first)
@@ -47,18 +47,16 @@ for (const item of renderedEntries) {
   }
   group.entries.push(item);
 }
+
+const currentGroup = eraGroups[0];
+const sortedYears = sortedEntries.map((entry) => entry.data.year);
+const minYear = Math.min(...sortedYears);
+const maxYear = Math.max(...sortedYears);
+const yearsExperience = maxYear - minYear;
 ---
 
 <BaseLayout title="About" description="Current focus and career experience in application engineering and platform development.">
   <div class="about-container">
-    <!-- Waypoint Back Bar -->
-    <div class="post-back-bar">
-      <a class="back-link" href="/" title="Back to All Posts" aria-label="Back to All Posts">
-        <ArrowLeftIcon class="svg-icon stroke-icon back-arrow" width={15} height={15} aria-hidden="true" />
-        <span>All Posts</span>
-      </a>
-    </div>
-
     <!-- Current focus band: profile, then timeline chapters, then the
          toolkit details row — the same top-to-bottom order at every width. -->
     <section class="executive-card" aria-label="Current focus">
@@ -70,8 +68,8 @@ for (const item of renderedEntries) {
           </div>
 
           <h1 class="executive-name">{SITE_NAME}</h1>
-          <div class="executive-role">Principal Applications Engineer &amp; Platform Lead</div>
-          <div class="executive-tenure">2021 &ndash; Present &bull; 17+ Years in Software Development</div>
+          <div class="executive-role">{SITE_ROLE}</div>
+          <div class="executive-tenure">{currentGroup.period} &bull; {yearsExperience}+ Years in Software Development</div>
         </div>
 
         <!-- Quick Jump Scrubber -->
@@ -96,9 +94,7 @@ for (const item of renderedEntries) {
           <span class="focus-summary-label">Toolkit &amp; credentials</span>
           <span class="focus-toggle-indicator">
             <span class="focus-toggle-label">Show</span>
-            <svg class="focus-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="6 9 12 15 18 9"></polyline>
-            </svg>
+            <ChevronDownIcon class="focus-chevron" aria-hidden="true" />
           </span>
         </summary>
         <div class="telemetry-spec-list">
@@ -133,18 +129,16 @@ for (const item of renderedEntries) {
         {eraGroups.map((group) => (
           group.isArchive ? (
             <section class="career-era-section archive-section" id={group.id}>
+              <h2 class="era-title">{group.role}</h2>
               <details class="archive-drawer">
                 <summary class="archive-summary">
                   <div class="archive-summary-info">
                     <span class="archive-badge">Foundational experience</span>
-                    <h2 class="archive-title">{group.role}</h2>
                     <span class="archive-count">{group.entries.length} years of early career work</span>
                   </div>
                   <div class="archive-toggle-indicator">
-                    <span class="archive-toggle-label">View</span>
-                    <svg class="archive-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <polyline points="6 9 12 15 18 9"></polyline>
-                    </svg>
+                    <span class="archive-toggle-label">Show</span>
+                    <ChevronDownIcon class="archive-chevron" aria-hidden="true" />
                   </div>
                 </summary>
 
@@ -200,13 +194,15 @@ for (const item of renderedEntries) {
       aboutAbortController = null;
     }
 
+    const sections = Array.from(document.querySelectorAll<HTMLElement>('.career-era-section'));
+    const focusDetails = document.querySelector<HTMLDetailsElement>('.focus-details');
+    if (!sections.length && !focusDetails) return;
+
     const controller = new AbortController();
     aboutAbortController = controller;
     const { signal } = controller;
 
     expandArchiveIfTargeted();
-
-    const focusDetails = document.querySelector<HTMLDetailsElement>('.focus-details');
     const focusToggleLabel = focusDetails?.querySelector('.focus-toggle-label');
     if (focusDetails && focusToggleLabel) {
       const syncFocusLabel = () => {
@@ -214,6 +210,16 @@ for (const item of renderedEntries) {
       };
       syncFocusLabel();
       focusDetails.addEventListener('toggle', syncFocusLabel, { signal });
+    }
+
+    const archiveDrawer = document.querySelector<HTMLDetailsElement>('.archive-drawer');
+    const archiveToggleLabel = archiveDrawer?.querySelector('.archive-toggle-label');
+    if (archiveDrawer && archiveToggleLabel) {
+      const syncArchiveLabel = () => {
+        archiveToggleLabel.textContent = archiveDrawer.open ? 'Hide' : 'Show';
+      };
+      syncArchiveLabel();
+      archiveDrawer.addEventListener('toggle', syncArchiveLabel, { signal });
     }
 
     document.querySelectorAll('a[href="#era-foundation"]').forEach((link) => {
@@ -229,15 +235,19 @@ for (const item of renderedEntries) {
 
     window.addEventListener('hashchange', expandArchiveIfTargeted, { signal });
 
-    const sections = Array.from(document.querySelectorAll<HTMLElement>('.career-era-section'));
     const chapters = Array.from(document.querySelectorAll<HTMLAnchorElement>('.scrubber-card'));
     let frame = 0;
     function updateChapter() {
       frame = 0;
       const threshold = (document.querySelector('.site-header')?.getBoundingClientRect().bottom ?? 0) + 80;
       let current = sections[0]?.id;
-      for (const section of sections) {
-        if (section.getBoundingClientRect().top <= threshold) current = section.id;
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      if (atBottom) {
+        current = sections[sections.length - 1]?.id;
+      } else {
+        for (const section of sections) {
+          if (section.getBoundingClientRect().top <= threshold) current = section.id;
+        }
       }
       for (const chapter of chapters) {
         if (chapter.hash === `#${current}`) chapter.setAttribute('aria-current', 'location');

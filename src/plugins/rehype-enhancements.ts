@@ -199,7 +199,7 @@ export function rehypeTables() {
     walkAndTransform(tree, (node, parent) => {
       if (node.tagName !== 'table') return;
       if (parent && hasClass(parent, 'table-wrapper')) return;
-      return el('div', { className: ['table-wrapper'], tabIndex: 0, role: 'region', ariaLabel: 'Scrollable table' }, [
+      return el('div', { className: ['table-wrapper'] }, [
         el('div', { className: ['table-swipe-hint'], ariaHidden: 'true' }, [text('Swipe to explore table →')]),
         node,
       ]);
