@@ -9,11 +9,11 @@ With the release of Ruby 3.0, two concurrency features were introduced, [Fibers]
 
 In this post, let's briefly cover the history of the Actor model abstraction, then go over Ruby's implementation of this Actor model abstraction by going over examples of the Ractor framework for full-weight concurrency, and finally have some fun by running benchmarks.
 
-### Brief history of the Actor model of computing
+## Brief history of the Actor model of computing
 
 The Actor model for concurrent computing dates back to [1973][3]. Essentially, this model of computing provides a framework around how to structure a computer program so as to be able to run pieces of said program (Actors) independent of each other (concurrency) and allow for them to talk to each other (via messages). You can read more about this [here][4]. This model of concurrent computing was popularized in the early 2010s by the [Akka framework][5]. This model of computing for concurrency has become so popular, that the Ruby language team decided to add it's [interpretation][6] of it to the Ruby language.
 
-### Using the Ractor abstraction
+## Using the Ractor abstraction
 
 Ractors achieve true concurrency (parallelism) via thread-safety, by not sharing each other's objects nor any outer scope context. Ractors achieve this by each having it's own Global Virtual Machine Lock (GVL) on the standard implementation of the Ruby language (CRuby). In other implementations of the Ruby language, this can be achieved in other ways. This is very different say from threads, where they share outer scope context, and a GVL is not held per thread.
 
@@ -71,7 +71,7 @@ ractor.take
 
 There is a lot more to cover about the Ractor abstraction in Ruby, like using an event loop to continue to receive messages, but I'll leave that for another post. Now that we have a basic understand of how Ractors work, let's have some fun!
 
-### Let's have some fun with benchmarks!
+## Let's have some fun with benchmarks!
 
 First, let's benchmark an I/O like scenario, by running the following code:
 

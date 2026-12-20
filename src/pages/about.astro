@@ -49,7 +49,7 @@ for (const item of renderedEntries) {
 }
 ---
 
-<BaseLayout title="About" description="Current focus and career experience in application engineering and platform development." wide>
+<BaseLayout title="About" description="Current focus and career experience in application engineering and platform development.">
   <div class="about-container">
     <!-- Waypoint Back Bar -->
     <div class="post-back-bar">
@@ -59,68 +59,77 @@ for (const item of renderedEntries) {
       </a>
     </div>
 
-    <div class="about-grid">
-      <aside class="about-sidebar">
-        <div class="executive-card">
-          <div class="executive-profile">
-            <div class="executive-card-header">
-              <span class="card-status-dot"></span>
-              <span class="card-status-text">Current focus</span>
-            </div>
-
-            <h1 class="executive-name">{SITE_NAME}</h1>
-            <div class="executive-role">Principal Applications Engineer &amp; Platform Lead</div>
-            <div class="executive-tenure">2021 &ndash; Present &bull; 17+ Years in Software Development</div>
+    <!-- Current focus band: profile, then timeline chapters, then the
+         toolkit details row — the same top-to-bottom order at every width. -->
+    <section class="executive-card" aria-label="Current focus">
+      <div class="executive-band-main">
+        <div class="executive-profile">
+          <div class="executive-card-header">
+            <span class="card-status-dot"></span>
+            <span class="card-status-text">Current focus</span>
           </div>
 
-          <!-- Quick Jump Scrubber -->
-          <nav class="era-scrubber" aria-label="Career Era Chapters">
-            <span class="scrubber-label">Timeline chapters</span>
-            <div class="scrubber-list">
-              {eraGroups.map((group) => (
-                <a href={`#${group.id}`} class="scrubber-card">
-                  <div class="scrubber-card-header">
-                    <span class="scrubber-dot"></span>
-                    <span class="scrubber-period">{group.period}</span>
-                  </div>
-                  <div class="scrubber-title">{group.role}</div>
-                </a>
-              ))}
-            </div>
-          </nav>
-
-          <details class="focus-details">
-            <summary>Toolkit &amp; credentials</summary>
-            <div class="telemetry-spec-list">
-              <div class="telemetry-spec">
-                <span class="spec-label">Architecture</span>
-                <span class="spec-value">Web Components, Virtual DOM, Microservices, CI/CD</span>
-              </div>
-              <div class="telemetry-spec">
-                <span class="spec-label">Core stack</span>
-                <span class="spec-value">Preact, TypeScript, Helidon (Java), OCI DevOps, Docker</span>
-              </div>
-              <div class="telemetry-spec">
-                <span class="spec-label">Academic degrees</span>
-                <span class="spec-value">
-                  <strong>M.S. Computer Science</strong> (Merrimack College)<br />
-                  <strong>M.S. Information Tech</strong> (Bentley University)
-                </span>
-              </div>
-              <div class="telemetry-spec">
-                <span class="spec-label">Certifications</span>
-                <span class="spec-value">
-                  OCI Generative AI Professional<br />
-                  OCI AI Foundations Associate<br />
-                  OCI Foundations Associate
-                </span>
-              </div>
-            </div>
-          </details>
+          <h1 class="executive-name">{SITE_NAME}</h1>
+          <div class="executive-role">Principal Applications Engineer &amp; Platform Lead</div>
+          <div class="executive-tenure">2021 &ndash; Present &bull; 17+ Years in Software Development</div>
         </div>
-      </aside>
 
-      <div class="about-main-feed post-content">
+        <!-- Quick Jump Scrubber -->
+        <nav class="era-scrubber" aria-label="Career Era Chapters">
+          <span class="scrubber-label">Timeline chapters</span>
+          <div class="scrubber-list">
+            {eraGroups.map((group) => (
+              <a href={`#${group.id}`} class="scrubber-card">
+                <div class="scrubber-card-header">
+                  <span class="scrubber-dot"></span>
+                  <span class="scrubber-period">{group.period}</span>
+                </div>
+                <div class="scrubber-title">{group.role}</div>
+              </a>
+            ))}
+          </div>
+        </nav>
+      </div>
+
+      <details class="focus-details">
+        <summary>
+          <span class="focus-summary-label">Toolkit &amp; credentials</span>
+          <span class="focus-toggle-indicator">
+            <span class="focus-toggle-label">Show</span>
+            <svg class="focus-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </span>
+        </summary>
+        <div class="telemetry-spec-list">
+          <div class="telemetry-spec">
+            <span class="spec-label">Architecture</span>
+            <span class="spec-value">Web Components, Virtual DOM, Microservices, CI/CD</span>
+          </div>
+          <div class="telemetry-spec">
+            <span class="spec-label">Core stack</span>
+            <span class="spec-value">Preact, TypeScript, Helidon (Java), OCI DevOps, Docker</span>
+          </div>
+          <div class="telemetry-spec">
+            <span class="spec-label">Academic degrees</span>
+            <span class="spec-value">
+              <strong>M.S. Computer Science</strong> (Merrimack College)<br />
+              <strong>M.S. Information Tech</strong> (Bentley University)
+            </span>
+          </div>
+          <div class="telemetry-spec">
+            <span class="spec-label">Certifications</span>
+            <span class="spec-value">
+              OCI Generative AI Professional<br />
+              OCI AI Foundations Associate<br />
+              OCI Foundations Associate
+            </span>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <div class="about-main-feed post-content">
         {eraGroups.map((group) => (
           group.isArchive ? (
             <section class="career-era-section archive-section" id={group.id}>
@@ -172,7 +181,6 @@ for (const item of renderedEntries) {
             </section>
           )
         ))}
-      </div>
     </div>
   </div>
 </BaseLayout>
@@ -197,6 +205,16 @@ for (const item of renderedEntries) {
     const { signal } = controller;
 
     expandArchiveIfTargeted();
+
+    const focusDetails = document.querySelector<HTMLDetailsElement>('.focus-details');
+    const focusToggleLabel = focusDetails?.querySelector('.focus-toggle-label');
+    if (focusDetails && focusToggleLabel) {
+      const syncFocusLabel = () => {
+        focusToggleLabel.textContent = focusDetails.open ? 'Hide' : 'Show';
+      };
+      syncFocusLabel();
+      focusDetails.addEventListener('toggle', syncFocusLabel, { signal });
+    }
 
     document.querySelectorAll('a[href="#era-foundation"]').forEach((link) => {
       link.addEventListener(

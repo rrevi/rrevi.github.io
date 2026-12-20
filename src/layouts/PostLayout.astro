@@ -31,6 +31,8 @@ const baseDepth = tocHeadings.length > 0 ? Math.min(...tocHeadings.map((h) => h.
   <!-- Rivian Telemetry Reading Progress Bar -->
   <div id="scroll-progress" class="scroll-progress-bar"></div>
 
+  <div id="copy-status" class="visually-hidden" role="status" aria-live="polite"></div>
+
   <!-- Mobile Floating Thumb-Zone Action Pill -->
   <aside id="mobile-thumb-pill" class="mobile-thumb-pill" aria-label="Reading Controls">
     <button id="thumb-back-to-top" class="thumb-pill-btn" type="button" aria-label="Scroll to top of article">
@@ -185,6 +187,7 @@ const baseDepth = tocHeadings.length > 0 ? Math.min(...tocHeadings.map((h) => h.
 
       const codeEl = block.querySelector('code');
       const code = codeEl ? codeEl.innerText : block.innerText;
+      const copyStatus = document.getElementById('copy-status');
 
       try {
         await navigator.clipboard.writeText(code);
@@ -198,6 +201,7 @@ const baseDepth = tocHeadings.length > 0 ? Math.min(...tocHeadings.map((h) => h.
         if (copyIcon) copyIcon.style.display = 'none';
         if (checkIcon) checkIcon.style.display = 'inline-block';
         if (copyText) copyText.innerText = 'Copied!';
+        if (copyStatus) copyStatus.textContent = 'Code copied to clipboard.';
 
         const existingTimer = copyResetTimers.get(copyBtn);
         if (existingTimer) window.clearTimeout(existingTimer);
@@ -208,11 +212,13 @@ const baseDepth = tocHeadings.length > 0 ? Math.min(...tocHeadings.map((h) => h.
           if (checkIcon) checkIcon.style.display = 'none';
           if (copyText) copyText.innerText = 'Copy';
           if (originalLabel) copyBtn.setAttribute('aria-label', originalLabel);
+          if (copyStatus) copyStatus.textContent = '';
           copyResetTimers.delete(copyBtn);
         }, 2000);
         copyResetTimers.set(copyBtn, timer);
       } catch (err) {
         console.error('Failed to copy code: ', err);
+        if (copyStatus) copyStatus.textContent = 'Copy failed. Select the code manually and copy it.';
       }
     }
 

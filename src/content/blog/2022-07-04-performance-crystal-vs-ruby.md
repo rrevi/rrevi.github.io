@@ -22,7 +22,7 @@ ruby 3.1.2p20 (2022-04-12 revision 4491bb740a) [arm64-darwin21]
 $
 ```
 
-### Refresher about Crystal and Ruby
+## Refresher about Crystal and Ruby
 
 In my previous [post][1], I introduced the Crystal programming language, and additionally compared it some to it's major influence, the Ruby programming language.
 
@@ -32,7 +32,7 @@ We'll be comparing the runtime performance of the same source code. This is so c
 
 Let's get to some code and run it!
 
-### Code
+## Code
 
 Please take this code lightly, it is primarily written to be easy to read and for educational purposes.
 
@@ -67,7 +67,7 @@ In this code, we bubble sort an array (list) of numbers that are in from greates
 
 Let's now run this code with Crystal and with Ruby...
 
-### Run Performance
+## Run Performance
 
 `ruby` vs `crystal run` vs `crystal build` vs `crystal build --release`
 
@@ -118,7 +118,7 @@ $ time ./bubble_sort_performance
 
 And finally, above, we first build with a release flag `crystal build --release`, read more about release building [here][2]. Also, from building with the release flag, notice that the disk size of the resulting binary file is only 331 kilobytes! That is only **23%** the size of not using release optimizations!! Next, we run the resulting binary file, and here we see it only takes 0.303 seconds to run!!! Talk about fast!!!! That is **39x** as fast as running with the `ruby` interpreter!!!!! I am speechless. I hope you are as amazed and in disbelieve as I am. (and bonus thing to point out: notice how in this case, it only uses **42%** of the CPU; now go compare that to the other runtime performances)
 
-### Takeaway
+## Takeaway
 
 There are many takeaways from walking through the runtime performance of a Crystal program (and more so when compared to a computer language like Ruby, it's main influence, well syntactically speaking), but there is really one ☝🏽 that I hope you go away with from this post: **As much as the Crystal programming language is a language for humans (read Ruby like syntax), it is as much a language for computers!** (read better utilization of the computer, hence the fast runtime speeds in this post).
 

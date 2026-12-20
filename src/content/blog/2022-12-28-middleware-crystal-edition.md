@@ -13,7 +13,7 @@ On a response, you might add HTTP headers to help the client process it or optim
 
 This is all to say, that as a Web software developer, you will find yourself writing middleware for your Web app regularly. With that in mind, let's very briefly explore the different ways middleware is written in some of the most popular Web frameworks in the Crystal programming language ecosystem.
 
-### HTTP via Standard Library API
+## HTTP via Standard Library API
 
 At the most basic level, to build a HTTP server in Crystal, you can use the language's standard library API via the [HTTP module][0]:
 
@@ -97,7 +97,7 @@ $ curl http://localhost:8080/
 Hello world!%
 ```
 
-### Athena
+## Athena
 
 A popular Web framework in the Crystal ecosystem is [Athena][2]. In Athena, to create [middleware][3], you will want to use the [Event Dispatcher][4] by listening for HTTP events (requests, responses, etc.) like so:
 
@@ -134,7 +134,7 @@ ATH.run
 
 When comparing the use of Athena to build middleware to that of using the standard library's HTTP module, notice the use of Crystal [annotations][5] in Athena (to register event listeners) as opposed to not so in the standard library HTTP module.
 
-### Kemal
+## Kemal
 
 What [Sinatra][6] is to Ruby, [Kemal][7] is to Crystal.
 
@@ -153,7 +153,7 @@ add_handler CustomHandler.new
 
 Notice how much this is like when using the Crystal standard library's HTTP module.
 
-### Amber
+## Amber
 
 What [Ruby on Rails][9] is to Ruby, [Amber][10] is to Crystal.
 
@@ -203,7 +203,7 @@ end
 
 In Amber, just like in Kemal, you need to use the Handler class from the HTTP module to create your custom middleware (alternatively, you can use the [base class][12] from the Amber pipe module, like the [PoweredByAmber][13] pipe does).
 
-### In Conclusion
+## In Conclusion
 
 With the exception of Athena (where you need to use Crystal annotations to listen for events), the most popular Web frameworks in the Crystal language ecosystem use the very straight forward Handler class from the HTTP module to intercept HTTP requests and responses. Simple enough for me (to build middleware with).
 

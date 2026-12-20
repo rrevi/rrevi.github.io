@@ -4,3 +4,4 @@ set -e
 
 echo "Building the Astro site..."
 npm run build
+node script/check-code-contrast.mjs

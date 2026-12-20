@@ -66,6 +66,12 @@ function text(value: string): HastNode {
   return { type: 'text', value };
 }
 
+function collectText(node: HastNode): string {
+  if (node.type === 'text') return node.value ?? '';
+  if (!Array.isArray(node.children)) return '';
+  return node.children.map((child) => collectText(child)).join('');
+}
+
 function hasClass(node: HastElement, name: string): boolean {
   const cls = node.properties?.className ?? node.properties?.class;
   if (Array.isArray(cls)) return cls.includes(name);
@@ -215,13 +221,15 @@ export function rehypeHeadingAnchors() {
       );
       if (alreadyLinked) return;
 
+      const headingLabel = collectText(node).replace(/\s+/g, ' ').trim();
+
       node.children.push(
         el(
           'a',
           {
             className: ['heading-anchor'],
             href: `#${id}`,
-            ariaLabel: `Link to section ${id}`,
+            ariaLabel: headingLabel ? `Link to section: ${headingLabel}` : `Link to section ${id}`,
           },
           [
             el(

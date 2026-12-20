@@ -5,7 +5,7 @@ title: "SQLite on Rails is fast, but SQLite on Helidon is faster!"
 intro: Let's compare requests per second performance of a modern Ruby on Rails app vs a modern Java on Helidon app
 ---
 
-### Brief history
+## Brief history
 
 At some point at the end of 2024, I ran into [SQLite on Rails][0] by [@fractaledmind][1]. Considering my fondness of Ruby and of Ruby on Rails, I was very excited by this article (and the rest of the Ruby on Rails community's continued effort to simplify both the dev experience and the prod experience). Along with this article, I then walked through the exercises in the [wrocloverb-2024][2] repo. Some time later, I then also walked through workshop exercises in the [railsconf-2024][3] repo.
 
@@ -17,13 +17,13 @@ But before we continue, here are specs of the computer system we are running on:
 
 ...with that out of the way...
 
-### SQLite on Rails
+## SQLite on Rails
 
 Here are the requests/second benchmark results of the Ruby on Rails app (having gone through steps 1 through 3 of the [workshop][5]):
 
 ![ruby_on_rails_benchmark_screenshot](../../assets/images/ruby-on-rails-http-benchmark-performance.png "SQLite on Rails Benchmark Performance")
 
-### SQLite on Helidon
+## SQLite on Helidon
 
 and here are the requests/second benchmark results of the about equivalent [SQLite on Helidon (SE edition) app][6]:
 

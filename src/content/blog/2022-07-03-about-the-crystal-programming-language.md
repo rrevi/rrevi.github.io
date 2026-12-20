@@ -5,11 +5,11 @@ title: "About the Crystal programming language"
 intro: "The Crystal programming language borrows inspiration from the best: Ruby, Go, Rust, Swift, and many more!"
 ---
 
-### How I found out about Crystal
+## How I found out about Crystal
 
 [This][1] Hacker News post introduced me to [this][2] article, that article introduced me to [this][3] other article, and in that fashion I got introduced to the [Crystal programming language][4].
 
-### About Crystal
+## About Crystal
 
 So what is the Crystal programming language? According to their website, their motto is:
 
@@ -27,7 +27,7 @@ More specifically, from the language source code [repository][5], the goals are 
 
 I particularly like the first, second, and last goals. This is prove you can have the best of both worlds!
 
-### Crystal vs Ruby
+## Crystal vs Ruby
 
 Let's compare Crystal (v. 1.4.1) versus Ruby (v. 3.2.1), at a glance, here are key differences:
 
@@ -271,7 +271,7 @@ $
 
 And in this short bit, I hope you now understand why my favorite feature (goal) of the Crystal programming language (most when compared to Ruby) is the compiling of source code to native code and the efficiency that accompanies such process.
 
-### Explore Crystal, here are some resources
+## Explore Crystal, here are some resources
 
 - [Book: Crystal Programming][6]
 - [Official Crystal language getting started guide][7]

@@ -7,7 +7,7 @@ intro: Let's compare advanced features of both Crystal and Ruby
 
 Considering that Crystal is heavily influenced by Ruby, and subsequently frequently compared against each other, I want to, without going into much detail, introduce some of the ways that these two languages are different when it comes to some advanced language features.
 
-#### Metaprogramming
+## Metaprogramming
 
 Among the advanced language features of Crystal and Ruby, there is metaprogramming support. This particular language feature in Ruby is one of the many reasons that made Ruby on Rails so successful (via the dynamic ORM methods of ActiveRecord). In metaprogramming, there is one notable specific feature that makes this language feature so powerful, and that is the ability to create new methods dynamically (at runtime or compile time). Let's take a look how you accomplish this in both languages...
 
@@ -70,7 +70,7 @@ A few differences with Crystal:
 
 To read more about the metaprogramming features in Crystal, [go here][1].
 
-#### Concurrency
+## Concurrency
 
 Without going into any depth...
 
@@ -78,7 +78,7 @@ In (recent versions of) Ruby, concurrency is achieved via [Fiber][5] or [Ractor]
 
 In Crystal, concurrency is achieved via [Fiber and Channels][2].
 
-#### C-Bingings
+## C-Bingings
 
 Without going into any depth...
 
@@ -86,7 +86,7 @@ In Ruby, to bind to an external library you can [do it manually like so][7] or u
 
 In Crystal, you can bind to C libraries like [so][3].
 
-#### Conclusion
+## Conclusion
 
 While both languages have similar advanced features (and of course there are advanced features in each that the other doesn't have, but that is for another post), they vary in how they are used and/or how they work. Said variance is a result of a number of reasons, like the interpreted vs compiled nature of each, or the dynamically typed vs static typed nature of each, etc. Regardless, I find it immensely interesting and powerful how you can have these two languages to use for you advantage for the right job.
 

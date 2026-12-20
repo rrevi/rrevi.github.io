@@ -14,11 +14,11 @@ This is all to say, that on Windows, you couldn't build that piece of software t
 
 To a large extent, this is has been the way, sometimes the only way. That is, up until now.
 
-### About WSL
+## About WSL
 
 With the introduction of the [Windows Subsystem for Linux (WSL)][0], you can now run Linux and related tools directly on Windows (and without the overhead of a virtualized environment!). This is huge news for a number of reasons. In particular, this is huge news for software developers who have always wanted to develop with a particular programming language or a particular development framework but couldn't because of a lack of support for Windows (or couldn't because a Mac is too expensive $$$, like it may be the case for many aspiring developers, more on this later).
 
-#### Setup WSL
+### Setup WSL
 
 If you are reading this on a Windows machine, and are running the latest version of Windows 10 or Windows 11, from a PowerShell terminal or Command Prompt terminal (in administrator mode), go install a Linux distribution on WSL, using the following command:
 
@@ -32,7 +32,7 @@ Read more about how to install a Linux distribution on WSL, or just how to use W
 
 As a suggestion, once you have a Linux distribution running on Windows via WSL, make sure to set it as the default Linux distribution for WSL to use. In this way, you can just run the `wsl` command with no options and automatically connect to said Linux distribution.
 
-#### Setup WSL for software development
+### Setup WSL for software development
 
 Now that you have a Linux distribution that you can connect to and use on Windows, let's explore the use of common software development tools under WSL.
 
@@ -40,7 +40,7 @@ But before we do, go read about setting up a development environment with WSL [h
 
 In particular, before you move on to the next sections, make sure you install and setup Git in your Linux distro on WSL, and to do so go [here to learn more][3].
 
-### About WSL and Docker
+## About WSL and Docker
 
 These days, where many people are developing software for the Cloud, one of the most commonly used software development tools is Docker for running containers on.
 
@@ -48,7 +48,7 @@ With WSL, you can now install Docker Desktop on Windows, and have Docker Desktop
 
 To read more about Docker Desktop on Windows via WSL, go read about it from [Microsoft][4] and go read about it from [Docker][5].
 
-### About WSL and Visual Studio Code
+## About WSL and Visual Studio Code
 
 One more development tool to be a big winner of the integration of running Linux on Windows through WSL is Visual Studio Code.
 
@@ -56,7 +56,7 @@ To me, being able to run VS Code on Windows while it is connected to the Linux i
 
 Enough about my excitement, go setup VS Code to work with WSL, read the _Getting started_ section from the VS Code team [here][6] or you can follow the equivalent article from the Microsoft team [here][7].
 
-### About what this all means
+## About what this all means
 
 This all means too much for me to list here, but here is a brief take...
 

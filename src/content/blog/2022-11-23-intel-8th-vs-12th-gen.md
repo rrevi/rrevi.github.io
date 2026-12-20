@@ -9,7 +9,7 @@ Much like in my [previous post][0], on the performance comparison between a mode
 
 From a software developer's perspective, let's compare the performance of running some commands with the following set of hardware.
 
-### The Hardware
+## The Hardware
 
 Spec               | Lenovo ThinkCentre M90n    | Lenovo IdeaPad 5            | 14" MacBook Pro
 ------------------ | -------------------------- | --------------------------- | ----------------
@@ -26,7 +26,7 @@ For more hardware technical details:
 - [Lenovo IdeaPad 5][2]
 - [14" MacBook Pro][3]
 
-### The Software
+## The Software
 
 Spec            | Lenovo ThinkCentre M90n    | Lenovo IdeaPad 5            | 14" MacBook Pro
 --------------- | -------------------------- | --------------------------- | ----------------
@@ -34,7 +34,7 @@ OS              | Windows 11                 | Windows 11                  | mac
 
 For the Intel based Lenovo machines, the commands mentioned in the performance sections below were run in Ubuntu on [WSL][4].
 
-### The Intel 12th gen
+## The Intel 12th gen
 
 Command                | Balanced, Battery | Performance, Battery | Performance, AC
 ---------------------- | ----------------- | -------------------- | ----------------
@@ -44,7 +44,7 @@ Build a Docker project | 19s               | 17s                  | 15s
 
 Notice the relatively linear progression in performance from running in Balanced to Performance power mode. More importantly, notice the significant jump in performance gain when going from running on battery to AC power!
 
-### The Intel 8th vs 12th gen
+## The Intel 8th vs 12th gen
 
 The values below are in performance power mode and on AC power.
 
@@ -60,7 +60,7 @@ On average, the Intel 12th gen based IdeaPad 5 is **1.6x** faster than the Intel
 
 In other words, on average, the Intel 12th gen based IdeaPad 5 is about **40%** faster than the Intel 8th gen based ThinkCentre m90n!!
 
-### The Intel 12th gen vs Apple 1st gen (M1 Pro)
+## The Intel 12th gen vs Apple 1st gen (M1 Pro)
 
 Command                | Lenovo IdeaPad 5 | 14" MacBook Pro
 ---------------------- | ---------------- | ----------------

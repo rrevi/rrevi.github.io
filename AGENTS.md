@@ -35,7 +35,7 @@ The site uses the **Rivian OS** aesthetic ("Digital Adventure Gear"):
 - **Recency Bias**: The About page prioritizes modern work (2015–Present) expanded with waypoint pills, while older foundational work (2008–2014) is archived in an expandable `<details class="archive-drawer">`.
 - **No Redundant Date Periods in Headings**: Era section headings (`<h2>`) must strictly display the role title without redundant parenthesized date ranges (e.g., `Principal Applications Engineer & Platform Lead`, not `... (2021 – Present)`), since chronology is already anchored by individual year pills.
 - **No Section Divider Lines**: Section headings must not use `border-bottom` divider lines, keeping the chronology stream continuous and reducing visual line breaks.
-- **Vertical Timeline Chapters**: The Timeline Chapters navigation in the Current Focus sidebar must display both the role title and the date period, and must remain vertically stacked across all screen sizes (never horizontally scrolling).
+- **Current Focus Band & Timeline Chapters**: The Current Focus section is a horizontal band across the top of the About page (profile, Timeline Chapters, and toolkit details) inside the single site shell — there is no About sidebar. Timeline Chapters must display both the role title and the date period, stacked vertically on mobile and as a card row at ≥640px (never horizontally scrolling).
 - **Title Wrapping Constraint**: Use fluid scaling (`clamp(1rem, 1.6vw, 1.125rem)`) with tight tracking (`-0.025em`) to ensure role titles fit on a single line on tablet and desktop.
 
 ## 5. Mobile-First & Touch-Native Ergonomics
@@ -43,7 +43,7 @@ The site uses the **Rivian OS** aesthetic ("Digital Adventure Gear"):
 - **Tactile Feedback**: Active press animations (`:active { transform: scale(0.985); }`) on post cards, navigation items, and stadium pills.
 - **Safe Areas**: Use `viewport-fit=cover` and `env(safe-area-inset-*)` padding for edge-to-edge mobile screens.
 - **Reading Comfort**: Constrain article prose container to max `680px` (optimal 65–75 character measure).
-- **Layout Widths**: Use a separate wider About canvas (up to 1120px of content); stack its sidebar at tablet widths to preserve readable role titles. Post-feed titles use 18–20px text with generous row padding.
+- **Layout Widths**: Use one shell width (`--shell: 928px` in `global.css`) for every page; the header spans the shell minus its gutters so all pages share the same width experience and the header never resizes between pages. The About timeline feed below the Current Focus band is capped at 784px. Post-feed titles use 18–20px text with generous row padding.
 - **Reduced Motion & Focus**: Respect `prefers-reduced-motion`, preserve visible keyboard focus, and keep hidden controls out of the focus order. All primary navigation controls have 44px touch areas.
 - **Mobile Floating Thumb Pill**: Post pages feature a bottom-anchored thumb-zone pill showing live reading percentage and one-tap return to top.
 - **Code & Table Swipe Affordance**: Long code blocks and benchmark tables scroll horizontally without breaking mobile page margins, accompanied by swipe cues on narrow viewports.

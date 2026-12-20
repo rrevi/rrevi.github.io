@@ -9,7 +9,7 @@ With the release of Ruby 3.0, two concurrency features/frameworks were introduce
 
 In this post, let's cover the Fiber light-weight concurrency framework, how the [Async gem][3] extends Fiber for ease of use, and let's have some fun by running benchmarks.
 
-#### Using the Fiber primitive
+## Using the Fiber primitive
 
 Using the Fiber primitive, let's write a sample **blocking** fiber program:
 
@@ -50,7 +50,7 @@ Well, how do we use the Fiber primitive in a non-blocking manner, so as to mimic
 
 Instead, let's leave it to the pros, and use a Ruby gem that already implements a Fiber schedule interface for us and makes writing non-blocking Fiber enabled code a breeze...
 
-#### Using the Async gem
+## Using the Async gem
 
 Meet the [Async gem][5], which [implements][6] the Fiber scheduler interface for us. With the Async gem, we can write non-blocking code like so:
 
@@ -91,7 +91,7 @@ non-blocking fibers are so much fun!
 
 I don't know about you, but I sure do like writing my code in non-blocking Fiber via Async and enjoying the benefits of asynchronous performance.
 
-#### Let's have some fun, with benchmarks!
+## Let's have some fun, with benchmarks!
 
 Running the following benchmark...
 
