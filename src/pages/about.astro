@@ -49,9 +49,9 @@ for (const item of renderedEntries) {
 }
 
 const currentGroup = eraGroups[0];
-const sortedYears = sortedEntries.map((entry) => entry.data.year);
-const minYear = Math.min(...sortedYears);
-const maxYear = Math.max(...sortedYears);
+const currentRole = currentGroup?.role ?? SITE_ROLE;
+const maxYear = sortedEntries[0]?.data.year ?? 0;
+const minYear = sortedEntries.at(-1)?.data.year ?? maxYear;
 const yearsExperience = maxYear - minYear;
 ---
 
@@ -68,8 +68,8 @@ const yearsExperience = maxYear - minYear;
           </div>
 
           <h1 class="executive-name">{SITE_NAME}</h1>
-          <div class="executive-role">{SITE_ROLE}</div>
-          <div class="executive-tenure">{currentGroup.period} &bull; {yearsExperience}+ Years in Software Development</div>
+          <div class="executive-role">{currentRole}</div>
+          <div class="executive-tenure">{currentGroup?.period} &bull; {yearsExperience}+ Years in Software Development</div>
         </div>
 
         <!-- Quick Jump Scrubber -->
